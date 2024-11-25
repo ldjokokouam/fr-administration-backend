@@ -92,15 +92,88 @@ Un endpoint est une URL qui permet à un client d'accéder aux ressources du ser
 
 Dans users.controller.ts, on a ajouté un premier endpoint pour récupérer une liste d'utilisateurs statiques.
 
-Nous avons
 Nous obtenons le résultat suivant, en testant sur PostMan : ![PostMan](assets/TestPremierEndpoint.png)
 
 
-### Premier endpoint
+### User Model
+Dans le module users, nous avons créé un modèle représentant un utilisateur dans le fichier user.entity.ts. Ce modèle inclut les propriétés suivantes : 
+
+- id: un identifiant unique pour chaque utilisateur.
+- lastname: le nom de famille de l'utilisateur.
+- firstname: le prénom de l'utilisateur.
+
+Nous avons modifié la classe UsersController pour récupérer toutes les données depuis un tableau simulant la base de données. Ce tableau a été initialisé avec un utilisateur par défaut :
+
+``` bash
+const users: User[] = [
+  {
+    id: 0,
+    lastname: 'Doe',
+    firstname: 'John',
+  },
+];
+```
+
+Nous avons relancé le backend et nous avons testé les endpoints avec Postman pour vérifier que l'on pouvait bien récupérer toutes les données utilisateurs.
+
 ![](assets/TestUserModel.png)
 
 
-useermodel : 
-in nus a donnée une bd User et nous a deandé de creer la classe ser dans le fichier user.entity.ts 
-Fallait modifier classe UserController pour récuperer toute les données
-On a relancé npm run start et  on reteste abec postman
+### CRUD
+Pour cette étape, nous avons implémenté toutes les méthodes nécessaires pour gérer les utilisateurs via un CRUD (Create, Retrieve, Update, Delete) dans UsersController. Voici les étapes principales que nous avons suivies :
+
+* Création (Create)
+
+Nous avons ajouté un endpoint **POST** pour permettre la création d'un nouvel utilisateur.
+L'utilisateur est ajouté à notre tableau users grâce à users.push(newUser).
+
+Les données du nouvel utilisateur sont envoyées via le body de la requête et récupérées avec @Body().
+Actuellement, on ne peut pas faire en sorte que le backend gère les IDs automatiquement, on y arrivera un peu plus tard, au niveau du back du backend. Pour l'instant c'est à nous de le créer. En créant à chaque fois un ID égal à la taille du tableau, qui augmente à chaque push. 
+
+Nous avons testé cette fonctionnalité :
+![](assets/TestPOST.png)
+
+
+* Récupération (Retrieve)
+1. Récupérer tous les utilisateurs
+
+Endpoint : **GET /users/all** (Endpoint STATIQUE)
+
+--> Renvoie tous les utilisateurs sous forme de tableau : 
+![](assets/TestGETALL.png)
+
+
+2. Récupérer un utilisateur par ID
+
+Endpoint : **GET /users/:id**  (Endpoint DYNAMIQUE)
+! Il faut accéder  l'id via parametre.id !
+
+--> Renvoie l'utilisateur ayant l'ID fourni : 
+![](assets/TestGETID.png)
+
+
+* Mise à jour (Update)
+Endpoint : **PUT /users/:id** pour mettre à jour les informations d'un utilisateur.
+
+Les nouvelles données sont récupérées via @Body() et l'ID via @Param().
+
+Seuls les champs renseignés dans le body sont mis à jour. 
+
+![](assets/TestPUT.png)
+
+
+
+* Mise à jour (Update) 
+Endpoint :  **DELETE /users/:id** pour supprimer un utilisateur via son ID.
+Pour supprimer un utilisateur, nous avons utilisé la méthode splice() sur notre tableau users.
+
+![](assets/TestDELETE.png)
+
+
+
+- Si l'utilisateur demandé n'existe pas (par exemple, pour un ID inexistant), le serveur renvoie une erreur 404 grâce à HttpException.
+``` bash 
+throw new HttpException(`User with ID ${parameter.id} not found`, HttpStatus.NOT_FOUND);
+``` 
+
+![](assets/Test404.png)
