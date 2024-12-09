@@ -3,7 +3,10 @@ import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpSta
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
 import { Association } from './association.entity';
+import { ApiCreatedResponse, ApiTags } from '@nestjs/swagger';
+import { AssociationInput } from './association-input';
 
+@ApiTags('associations')
 @Controller('associations')
 export class AssociationsController {
 
@@ -12,8 +15,8 @@ export class AssociationsController {
     ) {}
 
     @Get(':id/members')
-    getMembers(@Param() parameter): User[] {
-        return this.service.getMembers(+parameter.id);
+    getMembers(@Param('id') id: number): User[] {
+        return this.service.getMembers(+id);
     }
 
     @Get('all')
@@ -22,23 +25,32 @@ export class AssociationsController {
     }
 
     @Get(':id')
-    getById(@Param() parameter): Association {
-        return this.service.getById(parameter.id);
+    getById(@Param('id') id: number): Association {
+        return this.service.getById(id);
     }
 
     @Post()
-    create(@Body() input: any): Association {
+    @ApiCreatedResponse({
+        description: 'The association has been successfully created.'
+    })
+    public async create(@Body() input: AssociationInput): Promise<Association> {
         return this.service.create(input.idUsers, input.name);
     }
 
     @Put(':id')
-    updateAssociation(@Param() parameter: any, @Body() input: any): Association {
-        return this.service.updateAssociation(+parameter.id, input.idUsers, input.name);
+    @ApiCreatedResponse({
+        description: 'The association has been successfully amended.'
+    })
+    public async updateAssociation(@Param('id') id: number, @Body() input: AssociationInput): Promise<Association> {
+        return this.service.updateAssociation(+id, input.idUsers, input.name);
     }
 
     // Suppression d'un utilisateur par ID
     @Delete(':id')
-    deleteUser(@Param() parameter): Association {
-        return this.service.deleteUser(+parameter.id);
+    @ApiCreatedResponse({
+        description: 'The association has been successfully deleted.'
+    })
+    public async deleteUser(@Param('id') id: number): Promise<Association> {
+        return this.service.deleteUser(+id);
     }
 }

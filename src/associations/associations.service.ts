@@ -25,6 +25,7 @@ export class AssociationsService {
     ) {}
 
     getMembers(id: number): User[] {
+        console.log("Associations array:", associations);
         const association = associations.find(a => a.id === id);
         console.log("Association", association);
         if (!association){

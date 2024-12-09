@@ -2,6 +2,8 @@ import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpSta
 import { User } from './user.entity';
 import { lstat } from 'fs';
 import { UsersService } from './users.service';
+import { ApiCreatedResponse, ApiTags } from '@nestjs/swagger';
+import { UserInput } from './user-input';
 
 // const users : User[] = [
 //     {
@@ -12,6 +14,7 @@ import { UsersService } from './users.service';
 //     }
 // ]
 
+@ApiTags('users')
 @Controller('users')
 export class UsersController {
 
@@ -26,13 +29,16 @@ export class UsersController {
     }
 
     @Get(':id')
-    getById(@Param() parameter): User {
+    getById(@Param('id') id: string): User {
         // return users[parameter.id];
-        return this.service.getById(parameter.id);
+        return this.service.getById(id);
     }
 
     @Post()
-    create(@Body() input: any): User {
+    @ApiCreatedResponse({
+        description: 'The user has been successfully created.'
+    })
+    public async create(@Body() input: UserInput): Promise<User> {
         // const utilisateur = new User(users.length, input.lastname, input.firstname, input.age);
         // utilisateur.lastname = input.lastname;
         // utilisateur.firstname = input.firstname;
@@ -42,7 +48,10 @@ export class UsersController {
     }
 
     @Put(':id')
-    updateUser(@Param('id') id: string, @Body() input: any): User {
+    @ApiCreatedResponse({
+        description: 'The user has been successfully amended.'
+    })
+    public async updateUser(@Param('id') id: string, @Body() input: UserInput): Promise<User> {
         // // Convertir l'ID en entier
         // const userId = +id;
 
@@ -65,7 +74,10 @@ export class UsersController {
 
     // Suppression d'un utilisateur par ID
     @Delete(':id')
-    deleteUser(@Param() parameter): User {
+    @ApiCreatedResponse({
+        description: 'The user has been successfully deleted.' 
+    })
+    public async deleteUser(@Param('id') id: string): Promise<User> {
         // // Convertir l'ID en entier
         // const userId = +parameter.id;
 
@@ -79,7 +91,7 @@ export class UsersController {
         // // Supprimer l'utilisateur du tableau
         // users.splice(user.id, 1);
 
-        return this.service.deleteUser(+parameter.id);
+        return this.service.deleteUser(+id);
     }
 
 }
