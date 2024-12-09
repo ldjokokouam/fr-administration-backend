@@ -1,7 +1,16 @@
 # Projet WEB
 
+## **Description**
+Ce projet utilise le framework **NestJS** pour implémenter une API backend capable de :
+- Gérer des utilisateurs (CRUD).
+- Gérer des associations (CRUD).
+- Interconnecter les modules pour fournir des fonctionnalités avancées.
 
-## Installations nécessaires
+## **Structure du projet**
+- **Users Module** : Gère les opérations CRUD sur les utilisateurs.
+- **Associations Module** : Gère les opérations CRUD sur les associations et récupère leurs membres.
+
+## **Installations nécessaires**
 
 Commencer par installer [NodeJS], une plateforme qui permet d'exécuter du JavaScript côté serveur. On l'installe directement depuis le site. (https://nodejs.org/en/download/prebuilt-installer)
 
@@ -9,7 +18,7 @@ On installe également [PostMan] aussi depuis le site.  (https://www.postman.com
 C'est un outil pour tester les API backend, en envoyant des requêtes HTTP et en visualisant les réponses.
 
 
-## Étapes du projet
+## **Étapes du projet**
 
 1. Premiers pas avec NestJS 
 2. Contrôleurs et première API
@@ -21,12 +30,12 @@ C'est un outil pour tester les API backend, en envoyant des requêtes HTTP et en
 8. Développement
 
 
-## 1. Premiers pas avec NestJS 
+## **1. Premiers pas avec NestJS**
 
-### Pourquoi NodeJS ? 
+### **Pourquoi NodeJS ?**
 NestJS est un framework pour Node.js qui utilise TypeScript, idéal pour construire des applications backend rapides, organisées et faciles à maintenir grâce à sa structure modulaire et ses bonnes pratiques intégrées.
 
-### Installation de NestJS
+### **Installation de NestJS**
 
 Installer la CLI de NestJS : 
 
@@ -34,7 +43,7 @@ Installer la CLI de NestJS :
 npm i -g @nestjs/cli
 ```
 
-### Création d'un projet avec un squelette NestJS
+### **Création d'un projet avec un squelette NestJS**
 Un squelette est une structure de projet préconfigurée, contenant tous les fichiers de base nécessaires pour démarrer rapidement. Ce squelette inclut des fichiers pour le démarrage, des exemples de modules, des contrôleurs et des services.
 
 
@@ -44,7 +53,7 @@ Nous avons crée un nouveau projet en exécutant :
 nest new fr-administration
 ```
 
-### Lancement du serveur
+### **Lancement du serveur**
 
 Le node module est propore à chacun, il ne peut pas être mis sur Git, donc ne pas oublier de faire 
 ``` bash
@@ -64,7 +73,7 @@ On peut tester avec une requête HTTP GET :
 Tout fonctionne bien, on a un code 200 et une réponse : Hello World ! 
 
 
-### Modules
+### **Modules**
 Les modules dans NestJS servent à organiser le code en regroupant les fonctionnalités liées à une même responsabilité métier.
 
 La commande pour créer un module est : 
@@ -77,9 +86,9 @@ Nous avons crée un module user :
 nest g module users
 ```
 
-## 2. Contrôleurs et première API
+## **2. Contrôleurs et première API**
 
-### Premier contrôleur
+### **Premier contrôleur**
 Un contrôleur dans NestJS gère les requêtes HTTP et lie les routes aux méthodes de traitement définies dans le backend.
 
 Nous avons crée un premier contrôleur pour notre module users, prcédemment crée dans la première partie, à l'aide de la commande suivante : 
@@ -87,7 +96,7 @@ Nous avons crée un premier contrôleur pour notre module users, prcédemment cr
 nest g controller users
 ```
 
-### Premier endpoint
+### **Premier endpoint**
 Un endpoint est une URL qui permet à un client d'accéder aux ressources du serveur, définie à l'aide de décorateurs comme @Get(), @Post(), ..
 
 Dans users.controller.ts, on a ajouté un premier endpoint pour récupérer une liste d'utilisateurs statiques.
@@ -95,8 +104,9 @@ Dans users.controller.ts, on a ajouté un premier endpoint pour récupérer une 
 Nous obtenons le résultat suivant, en testant sur PostMan : ![PostMan](assets/TestPremierEndpoint.png)
 
 
-### User Model
-Dans le module users, nous avons créé un modèle représentant un utilisateur dans le fichier user.entity.ts. Ce modèle inclut les propriétés suivantes : 
+### **User Model**
+Dans le module users, nous avons créé un modèle représentant un utilisateur dans le fichier user.entity.ts, que nous avons crée manuellement. 
+Ce modèle inclut les propriétés suivantes : 
 
 - id: un identifiant unique pour chaque utilisateur.
 - lastname: le nom de famille de l'utilisateur.
@@ -119,10 +129,10 @@ Nous avons relancé le backend et nous avons testé les endpoints avec Postman p
 ![](assets/TestUserModel.png)
 
 
-### CRUD
+### **CRUD**
 Pour cette étape, nous avons implémenté toutes les méthodes nécessaires pour gérer les utilisateurs via un CRUD (Create, Retrieve, Update, Delete) dans UsersController. Voici les étapes principales que nous avons suivies :
 
-* Création (Create)
+* **Création (Create)**
 
 Nous avons ajouté un endpoint **POST** pour permettre la création d'un nouvel utilisateur.
 L'utilisateur est ajouté à notre tableau users grâce à users.push(newUser).
@@ -130,11 +140,30 @@ L'utilisateur est ajouté à notre tableau users grâce à users.push(newUser).
 Les données du nouvel utilisateur sont envoyées via le body de la requête et récupérées avec @Body().
 Actuellement, on ne peut pas faire en sorte que le backend gère les IDs automatiquement, on y arrivera un peu plus tard, au niveau du back du backend. Pour l'instant c'est à nous de le créer. En créant à chaque fois un ID égal à la taille du tableau, qui augmente à chaque push. 
 
+- Remarque : 
+Au niveau du @Body, au lieu de faire : 
+``` bash
+@Post()
+    create(@Body() input: {id: number, lastname: string, firstname: string}): User {
+       ...
+    }
+```
+
+Il est plus recommandé de faire : 
+``` bash
+@Post()
+    create(@Body() input: any : User {
+       ...
+    }
+```
+Pour avoir moins de restrictions. 
+
+
 Nous avons testé cette fonctionnalité :
 ![](assets/TestPOST.png)
 
 
-* Récupération (Retrieve)
+* **Récupération (Retrieve)**
 1. Récupérer tous les utilisateurs
 
 Endpoint : **GET /users/all** (Endpoint STATIQUE)
@@ -152,7 +181,7 @@ Endpoint : **GET /users/:id**  (Endpoint DYNAMIQUE)
 ![](assets/TestGETID.png)
 
 
-* Mise à jour (Update)
+* **Mise à jour (Update)**
 Endpoint : **PUT /users/:id** pour mettre à jour les informations d'un utilisateur.
 
 Les nouvelles données sont récupérées via @Body() et l'ID via @Param().
@@ -163,7 +192,7 @@ Seuls les champs renseignés dans le body sont mis à jour.
 
 
 
-* Mise à jour (Update) 
+* **Mise à jour (Update)** 
 Endpoint :  **DELETE /users/:id** pour supprimer un utilisateur via son ID.
 Pour supprimer un utilisateur, nous avons utilisé la méthode splice() sur notre tableau users.
 
@@ -177,3 +206,123 @@ throw new HttpException(`User with ID ${parameter.id} not found`, HttpStatus.NOT
 ``` 
 
 ![](assets/Test404.png)
+
+
+## **Modules et logique métier**
+1 module ==> 1 et 1 seule responsabilité métier, et les modules travaillent ensemble. 
+
+### **Bonnes pratiques**
+La logique métier doit être implémentée dans la **couche services**, appelée uniquement par les contrôleurs pour interagir avec les clients, et les services collaborent directement entre eux pour gérer les dépendances intermodules.
+
+### **1. Génération d'un service utilisateur**
+Pour générer un service, on utilise la commande suivante :
+```bash
+nest g service <nomService>
+```
+Ce service sera injectable dans le contrôleur grâce au décorateur @Injectable().
+
+Par exemple, dans notre cas, on veut créer le service users : 
+```bash
+nest g service users
+```
+
+### **2. Déplacement de la base de données vers le service
+Nous avons déplacé le tableau **users** depuis le **users.controller.ts** vers le **users.service.ts**, et nous avons ajouté un nouvel attribut age à chaque utilisateur :
+```bash
+{
+    id: 0,
+    lastname: 'Doe',
+    firstname: 'John',
+    age: 31
+}
+```
+
+### **3. Déplacement de la logique métier vers le service**
+Dans user.controller.ts , on avait les body des méthodes CRUD, on les a commentés et on a fait des appels sur ces méthodes à partir de users.service.ts  
+(Nous avons délocalisé nos méthodes CRUD).
+
+C'est le service qui se charge de TOUT désormais ! 
+
+Par exemple, pour le create dans le controller : 
+```bash
+@Post()
+create(@Body() input: any): User {
+    return this.service.create(input.lastname, input.firstname, input.age);
+}
+```
+Implémentation dans le service : 
+```bash
+create(lastname: string, firstname: string, age: number): User {
+    const user = { id: this.users.length, lastname, firstname, age };
+    this.users.push(user);
+    return user;
+}
+```
+
+On a refait les tests , qu'on a fait précédemment pour les opérations CRUD, et tout marche ! 
+
+
+### **4. Génération du module Associations**
+
+Nous avons crée un **module**, un **contrôleur** et un **service** pour les associations :
+
+```bash
+nest g module associations
+nest g controller associations
+nest g service associations
+```
+
+Nous avons également crée un fichier **association.entity.ts**, dans lequel nous avons les propriétés suivantes : 
+- id : un identifiant unique pour chaque association.
+- idUsers : liste des ids des users qui sont dans l'association
+- name : le nom de l'association
+
+
+Dans le associations.service.ts, nous avons déclaré un tableau statique des associations et implémenté les fonctionnalités CRUD :
+```bash
+const associations: Association[] = [
+    { id: 0, 
+    name: 'Club A', 
+    idUsers: [0, 1] },
+];
+```
+
+### **5. Faire interagir les services**
+Exporter le UsersService dans le module users :
+
+Ajoutez exports: [UsersService] dans users.module.ts :
+typescript
+Copier le code
+@Module({
+    providers: [UsersService],
+    exports: [UsersService],
+})
+Importer UsersModule dans le module associations :
+
+typescript
+Copier le code
+@Module({
+    imports: [UsersModule],
+    providers: [AssociationsService],
+})
+Injecter UsersService dans AssociationsService :
+
+typescript
+Copier le code
+constructor(private usersService: UsersService) {}
+Créer un endpoint pour récupérer les membres d’une association :
+
+Dans associations.controller.ts :
+typescript
+Copier le code
+@Get(':id/members')
+getMembers(@Param('id') id: number): User[] {
+    return this.service.getMembers(+id);
+}
+Dans associations.service.ts :
+typescript
+Copier le code
+getMembers(associationId: number): User[] {
+    const association = this.associations.find(a => a.id === associationId);
+    return association ? association.idUsers.map(id => this.usersService.findById(id)) : [];
+}
