@@ -1,0 +1,90 @@
+import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+import { User } from './user.entity';
+
+const users : User[] = [
+    {
+        id: 0,
+        lastname: 'Doe',
+        firstname: 'John',
+        age: 31
+    },
+    {
+        id: 1,
+        lastname: 'DJOKO KOUAM',
+        firstname: 'Léa',
+        age: 21
+    },
+    {
+        id: 2,
+        lastname: 'DRIDI',
+        firstname: 'Nourchene',
+        age: 23
+    }
+]
+
+@Injectable()
+export class UsersService {
+
+    getAll(): User[] {
+        //console.log(users);
+        return users;
+    }
+
+    getById(id: string): User {
+        return users[id];
+    }
+
+    create(firstname: string, lastname: string, age: number): User {
+        const utilisateur = new User(users.length, lastname, firstname, age);
+        utilisateur.lastname = lastname;
+        utilisateur.firstname = firstname;
+        utilisateur.age = age;
+        users.push(utilisateur);
+        return utilisateur;
+    }
+
+    updateUser(id: number, lastname: string, firstname: string, age: number): User {
+
+        // Rechercher l'utilisateur par ID
+        const user = users.find(u => u.id === id);
+
+        // Si le user n'est pas trouvé, lever une exception
+        if (!user) {
+            throw new NotFoundException(`User with id ${id} not found`);
+        }
+
+        // Mettre à jour les champs uniquement si des valeurs sont fournies
+        if (firstname !== undefined) {
+        user.firstname = firstname;
+        }
+        if (lastname !== undefined) {
+        user.lastname = lastname;
+        }
+
+        // Retourner l'utilisateur mis à jour
+        return user;
+    }
+
+    // Suppression d'un utilisateur par ID
+    deleteUser(id: number): User {
+
+        // Rechercher l'utilisateur par ID
+        const user = users.find(u => u.id === id);
+        // Si l'utilisateur n'existe pas, lancer une erreur 404
+        if (user === undefined) {
+            throw new HttpException(`User with id ${id} not found`, HttpStatus.NOT_FOUND);
+        }
+
+        // Supprimer l'utilisateur du tableau
+        users.splice(user.id, 1);
+
+        // Réduire l'ID des éléments restants qui ont un ID supérieur à l'ID supprimé
+        for (let i = user.id; i < users.length; i++) {
+            users[i].id--;
+            console.log("taille =", users.length)
+        }
+
+        return user;
+    }
+}
