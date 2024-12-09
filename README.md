@@ -326,3 +326,119 @@ getMembers(associationId: number): User[] {
     const association = this.associations.find(a => a.id === associationId);
     return association ? association.idUsers.map(id => this.usersService.findById(id)) : [];
 }
+
+## **OpenAPI**
+Nous allons maintenant intégrer Swagger (OpenAPI) à notre projet NestJS. 
+
+### **1. Installation**
+Nous avons exécuté la commande suivante pour installer les dépendances nécessaires :
+```bash
+npm install --save @nestjs/swagger swagger-ui-express
+```
+
+Nous avons aussi ajouté quelques lignes au fichier **main.ts**, comme demandé dans le TP. 
+
+En relançant notre backend, et en nous connectant à **http://localhost:3000/api/** , nous obtenons l'interface OpenAPI suivante : 
+![](assets/Installation%20OpenAPI.jpeg)
+
+### **2. Configuration**
+
+#### **a) Regroupement d'APIs par tags**
+Pour changer le tag "par défaut" des APIs, nous avons le décorateur **@ApiTags('<tag>')** aux controlleurs users et associations. 
+
+Dans notre controlleur association par exemple : 
+```bash
+import { ApiTags } from '@nestjs/swagger';
+
+@ApiTags('users')
+@Controller('users')
+export class UsersController {
+    ...
+```
+Nous obtenons ce qui suit : 
+![](assets/Configuration%20Swagger.jpeg)
+
+
+#### **b) Input**
+Pour améliorer la documentation des données envoyées via POST/PUT, nous avons crée une classe dédiée avec des propriétés documentées :
+
+```bash
+import { ApiProperty } from '@nestjs/swagger';
+
+export class UserInput {
+  @ApiProperty({
+    description: 'Le prénom de l’utilisateur',
+    example: 'John',
+  })
+  public firstname: string;
+
+  @ApiProperty({
+    description: 'Le nom de famille de l’utilisateur',
+    example: 'Doe',
+  })
+  public lastname: string;
+
+  @ApiProperty({
+    description: 'L’âge de l’utilisateur',
+    example: 30,
+    minimum: 18,
+  })
+  public age: number;
+}
+
+Nous avons utilisé cette classe dans nos méthodes de contrôleur users :
+```bash
+@Post()
+@ApiCreatedResponse({
+  description: 'L’utilisateur a été créé avec succès.',
+})
+public async create(@Body() input: UserInput): Promise<User> {
+  return this.service.create(input.firstname, input.lastname, input.age);
+}
+```
+
+Nous obtenons le résultat suivant : 
+- GET all Users :
+![](assets/GET%20all%20User.jpeg)
+- GET User by id :
+![](assets/GET%20User%20by%20id.jpeg)
+- PUT : 
+![](assets/PUT%20user.jpeg)
+- DELETE : 
+![](assets/DELETE%20user.jpeg)
+- POST : 
+![](assets/Post%20User.jpeg)
+
+
+On fait après la même chose pour Association : 
+- GET all Associations :
+![](assets/GET%20all%20Associations.jpeg)
+- GET User by id :
+![](assets/GET%20association%20by%20id.jpeg)
+- PUT : 
+![](assets/PUT%20Association.jpeg)
+- DELETE : 
+![](assets/DELETE%20association.jpeg)
+- POST : 
+![](assets/POST%20Association.jpeg)
+
+## **Tester son backend NestJS**
+
+Dans cette partie nous allons écrire des tests unitaires pour s'assurer que les composants de notre backend NestJS fonctionnent comme prévu. 
+
+
+
+### **1. Démarrage**
+
+Nous commençons par installer les outils nécessaires : le framework de test jest (utilisé par défaut dans NestJS)
+```bash
+npm i --save-dev @nestjs/testing
+```
+
+### **2. Premier test du contrôleur des users**
+
+On commence par vérifier que le fichier **users.controller.spec.ts** existe bel-et-bien. 
+Il est généré automatiquement avec la création du module Users.
+
+
+### **3. Tester avec des paramètres**
