@@ -26,16 +26,16 @@ const users : User[] = [
 @Injectable()
 export class UsersService {
 
-    getAll(): User[] {
+    public async getAll(): Promise<User[]> {
         //console.log(users);
         return users;
     }
 
-    getById(id: string): User {
+    public async getById(id: string): Promise<User> {
         return users[id];
     }
 
-    create(firstname: string, lastname: string, age: number): User {
+    public async create(firstname: string, lastname: string, age: number): Promise<User> {
         const utilisateur = new User(users.length, lastname, firstname, age);
         utilisateur.lastname = lastname;
         utilisateur.firstname = firstname;
@@ -44,7 +44,7 @@ export class UsersService {
         return utilisateur;
     }
 
-    updateUser(id: number, lastname: string, firstname: string, age: number): User {
+    public async updateUser(id: number, lastname: string, firstname: string, age: number): Promise<User> {
 
         // Rechercher l'utilisateur par ID
         const user = users.find(u => u.id === id);
@@ -67,7 +67,7 @@ export class UsersService {
     }
 
     // Suppression d'un utilisateur par ID
-    deleteUser(id: number): User {
+    public async deleteUser(id: number): Promise<User> {
 
         // Rechercher l'utilisateur par ID
         const user = users.find(u => u.id === id);

@@ -15,17 +15,17 @@ export class AssociationsController {
     ) {}
 
     @Get(':id/members')
-    getMembers(@Param('id') id: number): User[] {
+    public async getMembers(@Param('id') id: number): Promise<User[]> {
         return this.service.getMembers(+id);
     }
 
     @Get('all')
-    getAll(): Association[] {
+    public async getAll(): Promise<Association[]> {
         return this.service.getAll();
     }
 
     @Get(':id')
-    getById(@Param('id') id: number): Association {
+    public async getById(@Param('id') id: number): Promise<Association> {
         return this.service.getById(id);
     }
 
@@ -50,7 +50,7 @@ export class AssociationsController {
     @ApiCreatedResponse({
         description: 'The association has been successfully deleted.'
     })
-    public async deleteUser(@Param('id') id: number): Promise<Association> {
-        return this.service.deleteUser(+id);
+    public async deleteAssociation(@Param('id') id: number): Promise<Association> {
+        return this.service.deleteAssociation(+id);
     }
 }

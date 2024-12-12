@@ -24,7 +24,7 @@ export class AssociationsService {
         private service: UsersService
     ) {}
 
-    getMembers(id: number): User[] {
+    public async getMembers(id: number): Promise<User[]> {
         console.log("Associations array:", associations);
         const association = associations.find(a => a.id === id);
         console.log("Association", association);
@@ -35,7 +35,7 @@ export class AssociationsService {
         const members: User[] = [];
         for (let i = 0; i < association.idUsers.length; i++) {
             const userId = association.idUsers[i];
-            const user = this.service.getById(userId.toString());
+            const user = await this.service.getById(userId.toString());
             if (user) {
                 members.push(user);
             }
@@ -44,16 +44,16 @@ export class AssociationsService {
         return members;
     }
 
-    getAll(): Association[] {
+    public async getAll(): Promise<Association[]> {
         console.log(associations);
         return associations;
     }
 
-    getById(id: number): Association {
+    public async getById(id: number): Promise<Association> {
         return associations[id];
     }
 
-    create(idUsers: number[], name: string): Association {
+    public async create(idUsers: number[], name: string): Promise<Association> {
         console.log("taille =", associations.length)
         const association = new Association(associations.length, idUsers, name);
         //association.id = id;
@@ -63,7 +63,7 @@ export class AssociationsService {
         return association;
     }
     
-    updateAssociation(id: number, idUsers: number[], name: string): Association {
+    public async updateAssociation(id: number, idUsers: number[], name: string): Promise<Association> {
         console.log("associationId :", id);
 
         // Vérifiez si associations contient des éléments
@@ -91,7 +91,7 @@ export class AssociationsService {
     }
 
     // Suppression d'une association par ID
-    deleteUser(id: number): Association {
+    public async deleteAssociation(id: number): Promise<Association> {
 
         // Rechercher l'association par ID
         const association = associations.find(u => u.id === id);

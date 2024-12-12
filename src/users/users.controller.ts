@@ -23,13 +23,13 @@ export class UsersController {
     ) {}
 
     @Get('all')
-    getAll(): User[] {
-        // return users;
-        return this.service.getAll();
+    public async getAll(): Promise<User[]> {
+        return this.service.getAll(); // Les types sont alignés
     }
+    
 
     @Get(':id')
-    getById(@Param('id') id: string): User {
+    public async getById(@Param('id') id: string): Promise<User> {
         // return users[parameter.id];
         return this.service.getById(id);
     }
