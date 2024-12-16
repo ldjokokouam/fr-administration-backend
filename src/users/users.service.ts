@@ -1,6 +1,7 @@
-import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { User } from './user.entity';
+
 
 const users : User[] = [
     {
@@ -37,30 +38,41 @@ export class UsersService {
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
+        const user = users.find(u => u.id === +id);
+        if (!user) {
+            throw new NotFoundException(`User with id ${id} not found`);
+        }
         return users[id];
     }
 
     public async create(firstname: string, lastname: string, age: number): Promise<User> {
         const utilisateur = new User(users.length, lastname, firstname, age);
         users.push(utilisateur);
+    
+        // Et on retourne l'utilisateur créé
         return utilisateur;
     }
+    
 
-    public async updateUser(id: number, lastname: string, firstname: string, age: number): Promise<User> {
 
-        // Rechercher l'utilisateur par ID
+
+
+    public async updateUser(id: number, lastname?: string, firstname?: string, age?: number, password?: string): Promise<User> {
+        // On recherche l'utilisateur par ID
         const user = users.find(u => u.id === id);
-
-        // Si le user n'est pas trouvé, lever une exception
+    
+        // Si l'utilisateur n'est pas trouvé, on lève une exception
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
-
-        // Mettre à jour les champs uniquement si des valeurs sont fournies
+    
+        // Mise à jour des champs uniquement si des valeurs sont fournies
         if (firstname !== undefined) {
+            user.firstname = firstname;
             user.firstname = firstname;
         }
         if (lastname !== undefined) {
+            user.lastname = lastname;
             user.lastname = lastname;
         }
         if (age !== undefined) {
@@ -70,6 +82,7 @@ export class UsersService {
         // Retourner l'utilisateur mis à jour
         return user;
     }
+    
 
     // Suppression d'un utilisateur par ID
     public async deleteUser(id: number): Promise<User> {

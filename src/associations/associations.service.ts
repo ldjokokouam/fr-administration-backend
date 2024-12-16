@@ -1,8 +1,7 @@
-import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
-import { Injectable } from '@nestjs/common';
-import { Association } from './association.entity';
-import { UsersService } from '../users/users.service';
+import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { User } from '../users/user.entity';
+import { UsersService } from '../users/users.service';
+import { Association } from './association.entity';
 
 const associations: Association[] = [
     {

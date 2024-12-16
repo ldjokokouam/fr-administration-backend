@@ -442,3 +442,162 @@ Il est généré automatiquement avec la création du module Users.
 
 
 ### **3. Tester avec des paramètres**
+# A completer Vendredi ! 
+
+## **Sécurité**
+### **Authentification**
+Dans cette partie, nous avons implémenté l'authentification, c'est-à-dire que nous avons restreint l'accès aux APIs uniquement aux utilisateurs authentifiés. 
+
+Pour cela, nous avons installé les modules requis : la bibliothèque **passport**, pour gérer l'authentification, et sa stratégie **passport-local** (basée sur identifiant/mot de passe) :
+```bash
+npm install --save @nestjs/passport passport passport-local
+npm install --save-dev @types/passport-local
+npm audit fix
+```
+
+Après, nous avons rajouté l'attribut **public password: string;** dans le fichier **user.entity.ts** et nous avons mis à jour son constructeur. 
+
+Dans le fichier **users.service.ts**, nous avons : 
+- mis à jour le tableau **users** en ajoutant des mots de passe par défaut pour John, Léa et Nourchene. 
+- modifié la méthode **create** pour qu'elle prenne un paramètre password (pour créer des utilisateurs avec un mot de passe)
+- modifié la méthode **updateUser**  en ajoutant un paramètre optionnel password pour permettre la mise à jour du mot de passe.
+
+Pour l'instant, nous gérons des mot de passe en clair, il n'y a **pas encore de hachage** effectué (nous le réaliserons plus tard dans cette partie). 
+
+Nous avons touché également au fichier **users.controller.ts** pour l'adapter à la gestion des mots de passe : 
+- Lors de la création d'un utilisateur (**create**), on doit maintenant accepter un mot de passe dans le corps de la requête (@Body).
+- Lors de la mise à jour d'un utilisateur (**updateUser**), on dois permettre de mettre à jour le mot de passe.
+
+Nous avons également adapté le fichier **user-input.ts** : nous avons rajouté une propriété Password.
+
+### **Module Auth**
+Nous avons commencé par générer le module auth : 
+```bash
+nest generate module auth
+```
+
+ainsi qu'un service auth : 
+```bash
+nest generate service auth
+```
+
+--> On remarque que nous avons un dossier **auth** qui s'est rajouté à notre projet, contenant les fichiers **auth.module.ts**, **auth.service.spec.ts** et **auth.service.ts**
+
+Dans le fichier **auth.service.ts**, nous implémentons une méthode **validateUser** qui prend comme paramètres l'id et le password. Elle recherche tout d'abord l'utilisateur par ID, si l'utilisateur n'existe pas, elle lève une exception, sinon elle vérifie le mot de passe : si le mot de passe est correcte, elle renvoie l'utilisateur, sinon, elle retourne undefined.
+
+Pour que le **service Auth** puisse utiliser le **UsersService**, nous l'avons importer dans le **module Auth**.
+
+
+### **Local Strategy**
+Nous avons commencé par créer dans le répertoire src/auth, un fichier nommé **local.strategy.ts** dans lequel nous avons collé le code donné.
+
+Ensuite, nous avons modifié le fichier **auth.module.ts** pour importer et configurer la stratégie locale.
+
+### **Garde**
+Pour mettre en place un guard qui permettrait de protéger certains endpoints avec l'authentification, nous avons commencé par générer un contrôleur dans le module auth : 
+```bash
+nest generate controller auth
+```
+
+Nous avons inclu dans notre fichier **auth.controller.ts**, la méthode **login()** donnée, et qui est décorée par **@UseGuards(AuthGuard('local'))** qui la protège. 
+Ce qu'il faut savoir sur cette méthode c'est qu'elle délègue toute la logique d'authentification à sa garde. 
+
+Quelques explications : 
+- Le AuthGuard utilise la stratégie local définie dans **local.strategy.ts** : 
+
+Si le couple username et password est correct, l'utilisateur est authentifié et ses informations sont retournées.
+
+Sinon, une exception UnauthorizedException est levée.
+
+- La stratégie locale appelle la méthode **validate()** de **local.strategy.ts** pour valider les informations fournies.
+
+- La méthode **validateUser()** dans **auth.service.ts** est appelée pour vérifier les informations de connexion.
+
+Avant de tester notre API, il nous est demandé de "faire le nécessaire d'un point de vue base de données", ce qui revient à vérifier que le service **AuthService** contient bel-et-bien la méthode **validateUser** et que le tableau d'utilisateurs **users** contient bien des utilisateurs avec des mots de passe valides.
+
+- Remarque : A chaque fois qu'on utilise un service, on doit l'injecter au niveau du constructeur.
+
+Par exmeple: au niveau du **auth.service**, on injecte dans le constructeur : **private usersService: UsersService**, pour qu'il reconnaisse **users.service**
+
+
+
+
+Nous obtenons le résultat suivant : 
+- expected 201 with info of user with ID = 1
+
+![](assets/testAuth1.png)
+
+- expecting 401 Unauthorized
+
+![](assets/testAuth2.png)
+
+### **JWT**
+Notre serveur est un serveur REST, et donc stateless. Nous utilisons donc un **Json Web Token (JWT)** pour be pas fournir les informations d'authentification à chaque fois. 
+
+Nous avons commencé par installer le module **passport-jwt** : 
+```bash
+npm install --save @nestjs/jwt passport-jwt
+```
+
+Nous avons ajouté la méthode **login** donnée dans l'énoncé dans le **AuthService** et nous avons configuré l'injection de **JwtService**.
+
+Nous avons crée un fichier **constants.ts** dans le dossier **auth/** pour stocker la clé secrète. Cette clé ne doit pas être stockée dans le code source. 
+
+Nous avons également ajouté et configuré le **JwtModule** dans le module d'authentification **auth.module.ts**.
+
+Lorsqu'on re-teste avec la commande précédente, on reçoit bien le token : 
+
+![](assets/testAuth3.png)
+
+
+### **JWT Strategy**
+
+Nous allons maintenant implémenter la stratégie JWT. 
+
+Nous avons crée le fichier **jwt.strategy.ts** et nous l'avons rajouté et configuré au niveau du fichier **auth.module**. 
+
+### **Protéger des APIs avec le token**
+Nous avons modifié le contrôleur **users.Controller** pour inclure la garde **AuthGuard('jwt')**. Deux options se présentent à nous :
+
+- Option 1 : Protéger toutes les routes du contrôleur, en ajoutant **@UseGuards(AuthGuard('jwt'))** au niveau du contrôleur.
+- Option 2 : Protéger uniquement certaines routes, en ajoutant **@UseGuards(AuthGuard('jwt'))** uniquement sur les méthodes que nous voulions protéger.
+
+Nous nous sommes penchées sur la première option, souhaitant maximiser notre sécurité.
+
+Pour tester, n'importe quelle méthode, la **get all users** par exemple, il faut se connecter (**login**) avant, de récupérer le token renvoyé que l'on vient inclure dans notre requête **get all users** : 
+
+![](assets/testAuth4.png)
+
+Si on ne fait pas login avant, on a pas le droit d'exécuter aucune requête : 
+
+![](assets/testAuth.png)
+
+### **Fonction de hashage**
+Nous allons intégrer maintenant le hachage de mot de passe à notre projet.
+
+Nous commençons par installer les modules **bcrypt** (pour générer des hash sécurisés) et ses types :
+```bash
+npm i bcrypt
+npm i -D @types/bcrypt
+```
+
+Dans **users.service.ts**, nous allons importer **bcrypt** et modifier la méthode **create**  de façon à transformer le mot de passe en un hash sécurisé, avant de l'envoyer au constructeur et de créer un utilisateur.
+
+
+Dans **auth.service.ts**, nous allons maintenant importer **bcrypt** et  modifier la logique de connexion pour vérifier le mot de passe : nous allons comparer le mot de passe fourni par l'utilisateur avec le hash stocké grâce à la fonction **bcrypt.compare(password, hash)**, et on va renvoyer soit l’utilisateur soit "undefined". 
+
+Désormais, lorsqu'on crée un utilisateur, et qu'on lui attribue un message (en clair), il est enregistré avec un mot de passe hashé : 
+![](assets/Hashage.png)
+
+
+
+### **Helmet**
+Nous allons commencer par installer le package **Helmet** en utilisant la commande suivante dans le terminal :
+```bash
+npm install --save helmet
+```
+
+Ainsi, lorsqu'on fait **curl -X http://localhost:3000 -v**, on obtient pleins d'informations sur notre backend : 
+![](assets/helmet.png)
+
+Helmet supprime le header **X-Powered-By** , rendant notre application moins exposée et la protégeant des attaques comme e clickjacking, l'exécution de scripts malveillants (XSS), et bien plus encore.

@@ -1,10 +1,9 @@
-import { AssociationsService } from './associations.service';
-import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpStatus } from '@nestjs/common';
-import { User } from '../users/user.entity';
-import { UsersService } from '../users/users.service';
-import { Association } from './association.entity';
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 import { ApiCreatedResponse, ApiTags } from '@nestjs/swagger';
+import { User } from '../users/user.entity';
 import { AssociationInput } from './association-input';
+import { Association } from './association.entity';
+import { AssociationsService } from './associations.service';
 
 @ApiTags('associations')
 @Controller('associations')
