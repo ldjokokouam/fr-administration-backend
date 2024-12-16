@@ -440,6 +440,8 @@ npm i --save-dev @nestjs/testing
 On commence par vérifier que le fichier **users.controller.spec.ts** existe bel-et-bien. 
 Il est généré automatiquement avec la création du module Users.
 
+Pour démarrer le test, on lance la commande suivante dans le terminal : `npm run test users.controller`
+
 
 ### **3. Tester avec des paramètres**
 
@@ -473,7 +475,7 @@ Pour la méthode `getById()`, on récupère la structure de `getAll()` mais cett
 Pour les méthodes `create`, `updateUser` et `deletedeleteUser` on fournit les paramètres :
 
 -  `create` : `lastname, firstname, age, password`
--  `updateUser` : `(id, lastname, firstname, age, password)`
+-  `updateUser` : `id, lastname, firstname, age, password`
 -  `deletedeleteUser` : `id`
 
 Concernant les modules `associations` et `roles`, les méthodes reprennent la structure des méthodes de `users.controller.spec.ts`. On a ajouté la méthode `getMembers` qui prend en `id` paramètre.
