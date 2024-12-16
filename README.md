@@ -442,7 +442,42 @@ Il est généré automatiquement avec la création du module Users.
 
 
 ### **3. Tester avec des paramètres**
-# A completer Vendredi ! 
+
+Pour la méthode `getById()`, on récupère la structure de getAll()` mais cette fois-ci on ajoute le paramètre `id`.
+
+```bash
+  describe('getById', () => {
+    it('should return a single user, with the provided id', async () => {
+      const expected = await Promise.all([{
+        id: 0,
+        firstname: 'John',
+        lastname: 'Doe',
+        age: 23,
+        password: 'mdpJohn'
+      }]);
+  
+      jest.spyOn(service, 'getById').mockImplementation(id => {
+        return Promise.resolve({
+          id: +id,
+          firstname: 'John',
+          lastname: 'Doe',
+          age: 23,
+          password: 'mdpJohn'
+        });
+      });
+      expect(await Promise.all([controller.getById("0")])).toEqual(expected);
+    });
+  });
+```
+
+Pour les méthodes `create`, `updateUser` et `deletedeleteUser` on fournit les paramètres :
+
+-  `create` : `lastname, firstname, age, password`
+-  `updateUser` : `(id, lastname, firstname, age, password)`
+-  `deletedeleteUser` : `id`
+
+Concernant les modules `associations` et `roles`, les méthodes reprennent la structure des méthodes de `users.controller.spec.ts`. On a ajouté la méthode `getMembers` qui prend en `id` paramètre.
+
 
 ## **Sécurité**
 ### **Authentification**
