@@ -50,15 +50,18 @@ export class AssociationsService {
     }
 
     public async getById(id: number): Promise<Association> {
+        const association = associations.find(a => a.id === id);
+        console.log("association trouvée :", association);
+        
+        if (!association) {
+            throw new NotFoundException(`Association with id ${id} not found`);
+        }
         return associations[id];
     }
 
     public async create(idUsers: number[], name: string): Promise<Association> {
         console.log("taille =", associations.length)
         const association = new Association(associations.length, idUsers, name);
-        //association.id = id;
-        association.idUsers = idUsers;
-        association.name = name;
         associations.push(association);
         return association;
     }
@@ -94,10 +97,10 @@ export class AssociationsService {
     public async deleteAssociation(id: number): Promise<Association> {
 
         // Rechercher l'association par ID
-        const association = associations.find(u => u.id === id);
+        const association = associations.find(a => a.id === id);
         // Si l'association n'existe pas, lancer une erreur 404
         if (association === undefined) {
-            throw new HttpException(`User with id ${id} not found`, HttpStatus.NOT_FOUND);
+            throw new HttpException(`Association with id ${id} not found`, HttpStatus.NOT_FOUND);
         }
 
         // Supprimer l'association du tableau

@@ -8,19 +8,20 @@ const users : User[] = [
         lastname: 'Doe',
         firstname: 'John',
         age: 31
-    },
-    {
-        id: 1,
-        lastname: 'DJOKO KOUAM',
-        firstname: 'Léa',
-        age: 21
-    },
-    {
-        id: 2,
-        lastname: 'DRIDI',
-        firstname: 'Nourchene',
-        age: 23
     }
+    // ,
+    // {
+    //     id: 1,
+    //     lastname: 'DJOKO KOUAM',
+    //     firstname: 'Léa',
+    //     age: 21
+    // },
+    // {
+    //     id: 2,
+    //     lastname: 'DRIDI',
+    //     firstname: 'Nourchene',
+    //     age: 23
+    // }
 ]
 
 @Injectable()
@@ -32,14 +33,15 @@ export class UsersService {
     }
 
     public async getById(id: string): Promise<User> {
+        const user = users.find(u => u.id === +id);
+        if (!user) {
+            throw new NotFoundException(`User with id ${id} not found`);
+        }
         return users[id];
     }
 
     public async create(firstname: string, lastname: string, age: number): Promise<User> {
         const utilisateur = new User(users.length, lastname, firstname, age);
-        utilisateur.lastname = lastname;
-        utilisateur.firstname = firstname;
-        utilisateur.age = age;
         users.push(utilisateur);
         return utilisateur;
     }
@@ -56,10 +58,13 @@ export class UsersService {
 
         // Mettre à jour les champs uniquement si des valeurs sont fournies
         if (firstname !== undefined) {
-        user.firstname = firstname;
+            user.firstname = firstname;
         }
         if (lastname !== undefined) {
-        user.lastname = lastname;
+            user.lastname = lastname;
+        }
+        if (age !== undefined) {
+            user.age = age;
         }
 
         // Retourner l'utilisateur mis à jour

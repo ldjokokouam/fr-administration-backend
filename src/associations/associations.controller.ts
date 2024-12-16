@@ -26,7 +26,7 @@ export class AssociationsController {
 
     @Get(':id')
     public async getById(@Param('id') id: number): Promise<Association> {
-        return this.service.getById(id);
+        return this.service.getById(+id);
     }
 
     @Post()
