@@ -443,7 +443,7 @@ Il est généré automatiquement avec la création du module Users.
 
 ### **3. Tester avec des paramètres**
 
-Pour la méthode `getById()`, on récupère la structure de getAll()` mais cette fois-ci on ajoute le paramètre `id`.
+Pour la méthode `getById()`, on récupère la structure de `getAll()` mais cette fois-ci on ajoute le paramètre `id`.
 
 ```bash
   describe('getById', () => {
