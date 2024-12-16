@@ -8,12 +8,13 @@ const associations: Association[] = [
         id: 0,
         idUsers: [0,1],
         name: 'A1'
-    },
-    {
-        id: 1,
-        idUsers: [4, 5],
-        name: 'A2'
     }
+    // ,
+    // {
+    //     id: 1,
+    //     idUsers: [4, 5],
+    //     name: 'A2'
+    // }
 ]
 
 @Injectable()

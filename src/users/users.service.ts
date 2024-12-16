@@ -8,15 +8,18 @@ const users : User[] = [
         id: 0,
         lastname: 'Doe',
         firstname: 'John',
-        age: 31
+        age: 31,
+        password: "mdpJohn"
     }
     // ,
     // {
     //     id: 1,
     //     lastname: 'DJOKO KOUAM',
     //     firstname: 'Léa',
-    //     age: 21
-    // },
+    //     age: 21,
+    //     password: "mdpLea"
+    // }
+    // ,
     // {
     //     id: 2,
     //     lastname: 'DRIDI',
@@ -38,24 +41,17 @@ export class UsersService {
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
-        const user = users.find(u => u.id === +id);
-        if (!user) {
-            throw new NotFoundException(`User with id ${id} not found`);
-        }
         return users[id];
     }
 
-    public async create(firstname: string, lastname: string, age: number): Promise<User> {
-        const utilisateur = new User(users.length, lastname, firstname, age);
+    public async create(firstname: string, lastname: string, age: number, password: string): Promise<User> {
+        const utilisateur = new User(users.length, lastname, firstname, age, password);
         users.push(utilisateur);
     
         // Et on retourne l'utilisateur créé
         return utilisateur;
     }
     
-
-
-
 
     public async updateUser(id: number, lastname?: string, firstname?: string, age?: number, password?: string): Promise<User> {
         // On recherche l'utilisateur par ID
@@ -77,6 +73,9 @@ export class UsersService {
         }
         if (age !== undefined) {
             user.age = age;
+        }
+        if (password !== undefined) {
+            user.password = password;
         }
 
         // Retourner l'utilisateur mis à jour

@@ -91,13 +91,13 @@ describe('UsersController', () => {
       };
     
       // Mock du service create
-      jest.spyOn(service, 'create').mockImplementation((lastname, firstname, age) => {        
+      jest.spyOn(service, 'create').mockImplementation((lastname, firstname, age, password) => {        
         return Promise.resolve({
           id: 0,
           firstname: firstname,
           lastname: lastname,
           age: age,
-          password: 'mdpJohn'
+          password: password
         });
       });
     
@@ -125,13 +125,13 @@ describe('UsersController', () => {
       };
     
       // Mock du service create
-      jest.spyOn(service, 'updateUser').mockImplementation((id, lastname, firstname, age) => {        
+      jest.spyOn(service, 'updateUser').mockImplementation((id, lastname, firstname, age, password) => {
         return Promise.resolve({
           id: +id,
           firstname: firstname,
           lastname: lastname,
           age: age,
-          password: 'mdpJohn'
+          password: password
         });
       });
     
