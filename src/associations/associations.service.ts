@@ -1,8 +1,7 @@
-import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
-import { Injectable } from '@nestjs/common';
-import { Association } from './association.entity';
-import { UsersService } from '../users/users.service';
+import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { User } from '../users/user.entity';
+import { UsersService } from '../users/users.service';
+import { Association } from './association.entity';
 
 const associations: Association[] = [
     {
@@ -50,15 +49,18 @@ export class AssociationsService {
     }
 
     public async getById(id: number): Promise<Association> {
+        const association = associations.find(a => a.id === id);
+        console.log("association trouvée :", association);
+        
+        if (!association) {
+            throw new NotFoundException(`Association with id ${id} not found`);
+        }
         return associations[id];
     }
 
     public async create(idUsers: number[], name: string): Promise<Association> {
         console.log("taille =", associations.length)
         const association = new Association(associations.length, idUsers, name);
-        //association.id = id;
-        association.idUsers = idUsers;
-        association.name = name;
         associations.push(association);
         return association;
     }

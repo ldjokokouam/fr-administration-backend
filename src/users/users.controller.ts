@@ -1,9 +1,9 @@
-import { Controller, Param, Get, Body, Post, Put, Delete, HttpException, HttpStatus } from '@nestjs/common';
-import { User } from './user.entity';
-import { lstat } from 'fs';
-import { UsersService } from './users.service';
+import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { ApiCreatedResponse, ApiTags } from '@nestjs/swagger';
 import { UserInput } from './user-input';
+import { User } from './user.entity';
+import { UsersService } from './users.service';
 
 // const users : User[] = [
 //     {
@@ -16,6 +16,7 @@ import { UserInput } from './user-input';
 
 @ApiTags('users')
 @Controller('users')
+@UseGuards(AuthGuard('jwt'))
 export class UsersController {
 
     constructor(
@@ -44,8 +45,9 @@ export class UsersController {
         // utilisateur.firstname = input.firstname;
 
         // users.push(utilisateur);
-        return this.service.create(input.lastname, input.firstname, input.age);
+        return this.service.create(input.lastname, input.firstname, input.age, input.password);
     }
+   
 
     @Put(':id')
     @ApiCreatedResponse({
@@ -69,7 +71,7 @@ export class UsersController {
         // // Retourner l'utilisateur mis à jour
         // return user;
 
-        return this.service.updateUser(+id, input.lastname, input.firstname, input.age)
+        return this.service.updateUser(+id, input.lastname, input.firstname, input.age, input.password);
     }
 
     // Suppression d'un utilisateur par ID

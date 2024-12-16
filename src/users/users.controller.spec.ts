@@ -1,13 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { UserInput } from './user-input';
 import { User } from './user.entity';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
-import { UserInput } from './user-input';
-import { isReadable } from 'stream';
-import { last } from 'rxjs';
-import exp from 'constants';
 
 
 export type MockType<T> = {
@@ -45,7 +42,8 @@ describe('UsersController', () => {
           id: 0, 
           firstname: 'John',
           lastname: 'Doe',
-          age: 23
+          age: 23,
+          password: 'mdpJohn'
       }]);
       jest.spyOn(service, 'getAll').mockImplementation(() => expected);
       expect(await controller.getAll()).toBe(await expected);
@@ -59,6 +57,7 @@ describe('UsersController', () => {
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
+        password: 'mdpJohn'
       }]);
   
       jest.spyOn(service, 'getById').mockImplementation(id => {
@@ -67,6 +66,7 @@ describe('UsersController', () => {
           firstname: 'John',
           lastname: 'Doe',
           age: 23,
+          password: 'mdpJohn'
         });
       });
       expect(await Promise.all([controller.getById("0")])).toEqual(expected);
@@ -80,12 +80,14 @@ describe('UsersController', () => {
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
+        password: 'mdpJohn'
       }]);
       
       const input: UserInput = {
         lastname: 'Doe',
         firstname: 'John',
         age: 23,
+        password: 'mdpJohn'
       };
     
       // Mock du service create
@@ -95,6 +97,7 @@ describe('UsersController', () => {
           firstname: firstname,
           lastname: lastname,
           age: age,
+          password: 'mdpJohn'
         });
       });
     
@@ -111,12 +114,14 @@ describe('UsersController', () => {
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
+        password: 'mdpJohn'
       }]);
       
       const input: UserInput = {
         lastname: 'Doe',
         firstname: 'John',
         age: 23,
+        password: 'mdpJohn'
       };
     
       // Mock du service create
@@ -126,6 +131,7 @@ describe('UsersController', () => {
           firstname: firstname,
           lastname: lastname,
           age: age,
+          password: 'mdpJohn'
         });
       });
     
@@ -141,6 +147,7 @@ describe('UsersController', () => {
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
+        password: 'mdpJohn'
       }]);
     
       // Mock du service create
@@ -150,6 +157,7 @@ describe('UsersController', () => {
           firstname: 'John',
           lastname: 'Doe',
           age: 23,
+          password: 'mdpJohn'
         });
       });
     
