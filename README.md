@@ -440,7 +440,11 @@ npm i --save-dev @nestjs/testing
 On commence par vérifier que le fichier **users.controller.spec.ts** existe bel-et-bien. 
 Il est généré automatiquement avec la création du module Users.
 
-Pour démarrer le test, on lance la commande suivante dans le terminal : `npm run test users.controller`
+Pour démarrer le test, on lance la commande suivante dans le terminal : 
+
+```bash
+npm run test users.controller
+```
 
 
 ### **3. Tester avec des paramètres**
