@@ -327,6 +327,12 @@ getMembers(associationId: number): User[] {
     return association ? association.idUsers.map(id => this.usersService.findById(id)) : [];
 }
 
+### 6. Test avec le script `modules_et_logiques_metiers_test.sh`
+
+Maintenant que les modules users et association sont complets, on peut les tester avec le script `modules_et_logiques_metiers_test.sh` : 
+
+![](assets/modules_et_logiques_metiers_test)
+
 ## **OpenAPI**
 Nous allons maintenant intégrer Swagger (OpenAPI) à notre projet NestJS. 
 
