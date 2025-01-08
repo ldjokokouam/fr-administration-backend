@@ -1,18 +1,27 @@
+import { Entity, PrimaryGeneratedColumn, Column, JoinTable, ManyToMany } from "typeorm";
+import { User } from "../users/user.entity";
+
+@Entity() // Indique que cette classe est une entité gérée par TypeORM
 export class Association {
 
-    //attributs
-    public id: number;
-    public idUsers: number[];
-    public name: string;
+    @PrimaryGeneratedColumn() // Clé primaire générée automatiquement
+    id: number;
 
-    // constructeur
+    @ManyToMany(type => User, { eager: true })
+    @JoinTable()
+    users: User[]
+
+    @Column({ length: 100 }) // Champ texte avec une longueur maximale de 150
+    name: string;
+
+    // Constructeur
     constructor(
-        id: number,
-        idUsers: number[],
+        id: number, 
+        users: User[], 
         name: string
     ) {
         this.id = id;
-        this.idUsers = idUsers;
+        this.users = users;
         this.name = name;
     }
 }

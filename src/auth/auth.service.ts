@@ -14,8 +14,8 @@ export class AuthService {
 
     public async validateUser(id: number, password: string): Promise<User | undefined> {
         // On recherche tout d'abord l'utilisateur par ID 
-        const user = await this.usersService.getById(id.toString());
-        
+        const user = await this.usersService.getById(id);
+        console.log("User", user);
         // Si l'utilisateur n'existe pas, on lève une exception
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
@@ -23,8 +23,8 @@ export class AuthService {
 
         else 
         {
-            if (await bcrypt.compare(password, user.password)) {
-            return user; // si le mot de passe est correcte, on renvoie l'utilisateur
+            if (await bcrypt.compareSync(password, user.password)) {
+                return user; // si le mot de passe est correcte, on renvoie l'utilisateur
             }
         }
 
