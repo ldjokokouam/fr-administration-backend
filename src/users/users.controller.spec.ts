@@ -39,7 +39,7 @@ describe('UsersController', () => {
   describe('getAll', () => {
     it('should return an array of users', async () => {
       const expected = Promise.all([{ 
-          id: 0, 
+          id: 1, 
           firstname: 'John',
           lastname: 'Doe',
           age: 23,
@@ -53,7 +53,7 @@ describe('UsersController', () => {
   describe('getById', () => {
     it('should return a single user, with the provided id', async () => {
       const expected = await Promise.all([{
-        id: 0,
+        id: 1,
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
@@ -62,21 +62,21 @@ describe('UsersController', () => {
   
       jest.spyOn(service, 'getById').mockImplementation(id => {
         return Promise.resolve({
-          id: +id,
+          id: id,
           firstname: 'John',
           lastname: 'Doe',
           age: 23,
           password: 'mdpJohn'
         });
       });
-      expect(await Promise.all([controller.getById("0")])).toEqual(expected);
+      expect(await Promise.all([controller.getById(1)])).toEqual(expected);
     });
   });
 
   describe('create', () => {
     it('should create a new user and return it', async () => {
       const expected = await Promise.all([{
-        id: 0,
+        id: 1,
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
@@ -93,7 +93,7 @@ describe('UsersController', () => {
       // Mock du service create
       jest.spyOn(service, 'create').mockImplementation((lastname, firstname, age, password) => {        
         return Promise.resolve({
-          id: 0,
+          id: 1,
           firstname: firstname,
           lastname: lastname,
           age: age,
@@ -102,7 +102,7 @@ describe('UsersController', () => {
       });
     
       // Vérifier que la méthode renvoie bien l'utilisateur attendu
-      expect(await Promise.all([controller.create (input)])).toEqual(expected);
+      expect(await Promise.all([controller.create(input)])).toEqual(expected);
     });
   });
   
@@ -110,7 +110,7 @@ describe('UsersController', () => {
   describe('updateUser', () => {
     it('should update a user and return it', async () => {
       const expected = await Promise.all([{
-        id: 0,
+        id: 1,
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
@@ -127,7 +127,7 @@ describe('UsersController', () => {
       // Mock du service create
       jest.spyOn(service, 'updateUser').mockImplementation((id, lastname, firstname, age, password) => {
         return Promise.resolve({
-          id: +id,
+          id: id,
           firstname: firstname,
           lastname: lastname,
           age: age,
@@ -136,14 +136,14 @@ describe('UsersController', () => {
       });
     
       // Vérifier que la méthode renvoie bien l'utilisateur attendu
-      expect(await Promise.all([controller.updateUser("0", input)])).toEqual(expected);
+      expect(await Promise.all([controller.updateUser(1, input)])).toEqual(expected);
     });
   });
   
   describe('deletedeleteUser', () => {
     it('should delete a user and return it', async () => {
       const expected = await Promise.all([{
-        id: 0,
+        id: 1,
         firstname: 'John',
         lastname: 'Doe',
         age: 23,
@@ -153,7 +153,7 @@ describe('UsersController', () => {
       // Mock du service create
       jest.spyOn(service, 'deleteUser').mockImplementation(id => {        
         return Promise.resolve({
-          id: +id,
+          id: id,
           firstname: 'John',
           lastname: 'Doe',
           age: 23,
@@ -162,7 +162,7 @@ describe('UsersController', () => {
       });
     
       // Vérifier que la méthode renvoie bien l'utilisateur attendu
-      expect(await Promise.all([controller.deleteUser("0")])).toEqual(expected);
+      expect(await Promise.all([controller.deleteUser(1)])).toEqual(expected);
     });
   });  
   

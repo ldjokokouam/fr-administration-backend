@@ -42,7 +42,7 @@ export class UsersService {
     }
     
 
-    public async updateUser(id: number, lastname?: string, firstname?: string, age?: number, password?: string): Promise<User> {
+    public async updateUser(id: number, lastname: string, firstname: string, age: number, password: string): Promise<User> {
         // On recherche l'utilisateur par ID
         const user = await this.userRepository.findOneBy({ id });
     

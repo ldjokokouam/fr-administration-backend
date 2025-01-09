@@ -41,7 +41,7 @@ export class RolesController {
     @ApiCreatedResponse({
         description: 'The role has been successfully deleted.' 
     })
-    public async deleteRole(@Param('idUser') idUser: number, @Param('idUser') idAssociation: number): Promise<Role> {
+    public async deleteRole(@Param('idUser') idUser: number, @Param('idAssociation') idAssociation: number): Promise<Role> {
         return this.service.deleteRole(+idUser, +idAssociation);
     }
 }

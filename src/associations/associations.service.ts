@@ -98,7 +98,7 @@ export class AssociationsService {
     
 
     
-    public async updateAssociation(id: number, idUsers?: number[], name?: string): Promise<Association> {
+    public async updateAssociation(id: number, idUsers: number[], name: string): Promise<Association> {
         console.log("associationId :", id);
     
         // Rechercher l'association par ID

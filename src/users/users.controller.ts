@@ -40,8 +40,8 @@ export class UsersController {
     @ApiCreatedResponse({
         description: 'The user has been successfully amended.'
     })
-    public async updateUser(@Param('id') id: string, @Body() input: UserInput): Promise<User> {
-        return this.service.updateUser(+id, input.lastname, input.firstname, input.age, input.password);
+    public async updateUser(@Param('id') id: number, @Body() input: UserInput): Promise<User> {
+        return this.service.updateUser(id, input.lastname, input.firstname, input.age, input.password);
     }
 
     // Suppression d'un utilisateur par ID
