@@ -4,6 +4,7 @@ import { UsersService } from '../users/users.service';
 import { Association } from './association.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
+import { Role } from '../roles/role.entity';
 
 // const associations: Association[] = [
 //     {
@@ -27,14 +28,14 @@ export class AssociationsService {
         private userRepository: Repository<User>,
 
         @InjectRepository(Association)
-        private repository: Repository<Association>
+        private associationRepository: Repository<Association>
         
     ) {
         //this.create([{ "id": 1, "firstname": "John", "lastname": "Doe", "age": 30, "password": "mdpJohn" }], "A3");
     }
 
     public async getMembers(id: number): Promise<User[]> {
-        const association = await this.repository.findOne({
+        const association = await this.associationRepository.findOne({
             where: { id },
             relations: ['users'],
         });
@@ -48,11 +49,11 @@ export class AssociationsService {
     }
 
     public async getAll(): Promise<Association[]> {
-        return this.repository.find();
+        return this.associationRepository.find();
     }
 
     public async getById(id: number): Promise<Association> {
-        const association = await this.repository.findOneBy({ id });
+        const association = await this.associationRepository.findOneBy({ id });
         console.log("association trouvée :", association);
         
         if (!association) {
@@ -77,15 +78,15 @@ export class AssociationsService {
             }
     
             // Créer une nouvelle association sans utilisateurs pour obtenir un ID
-            const newAssociation = this.repository.create({
+            const newAssociation = this.associationRepository.create({
                 name,
             });
-            const savedAssociation = await this.repository.save(newAssociation);
+            const savedAssociation = await this.associationRepository.save(newAssociation);
             console.log('Association saved without users:', savedAssociation);
     
             // Ajouter les utilisateurs à l'association
             savedAssociation.users = users;
-            const finalAssociation = await this.repository.save(savedAssociation);
+            const finalAssociation = await this.associationRepository.save(savedAssociation);
             console.log('Final association with users:', finalAssociation);
     
             return finalAssociation;
@@ -101,7 +102,7 @@ export class AssociationsService {
         console.log("associationId :", id);
     
         // Rechercher l'association par ID
-        const association = await this.repository.findOneBy({ id });
+        const association = await this.associationRepository.findOneBy({ id });
         console.log("association trouvée :", association);
 
         // Si l'association n'est pas trouvée, lever une exception
@@ -122,14 +123,14 @@ export class AssociationsService {
         }
 
         // Retourner l'association mise à jour
-        return this.repository.save(association);
+        return this.associationRepository.save(association);
     }
 
     // Suppression d'une association par ID
     public async deleteAssociation(id: number): Promise<Association> {
 
         // Rechercher l'association par ID
-        const association = await this.repository.findOne({ where: { id } });
+        const association = await this.associationRepository.findOne({ where: { id } });
 
         // Si l'association n'existe pas, lancer une erreur 404
         if (association === null) {
@@ -137,10 +138,10 @@ export class AssociationsService {
         }
 
         // Supprimer l'association du tableau
-        await this.repository.delete({ id });
+        await this.associationRepository.delete({ id });
 
         // Réinitialiser la séquence de la base de données SQLite pour l'auto-incrément de l'entité Association
-        await this.repository.query('DELETE FROM sqlite_sequence WHERE name="association"');
+        await this.associationRepository.query('DELETE FROM sqlite_sequence WHERE name="association"');
 
         return association;
     }

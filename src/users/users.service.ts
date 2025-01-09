@@ -10,17 +10,17 @@ export class UsersService {
 
     constructor(
         @InjectRepository(User)
-        private repository: Repository<User>
+        private userRepository: Repository<User>
     ) {
         //this.create("Doe", "John", 31, "mdpJohn");
     }
 
     public async getAll(): Promise<User[]> {
-        return this.repository.find();
+        return this.userRepository.find();
     }
 
     public async getById(id: number): Promise<User> {
-        const user = await this.repository.findOneBy({ id });
+        const user = await this.userRepository.findOneBy({ id });
         console.log("User", user);
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
@@ -31,20 +31,20 @@ export class UsersService {
     public async create(lastname: string, firstname: string, age: number, password: string): Promise<User> {  
 
         // Créer une nouvelle entité utilisateur
-        const newUser = this.repository.create({
+        const newUser = this.userRepository.create({
             lastname,
             firstname,
             age,
             password,
         });        
 
-        return this.repository.save(newUser);
+        return this.userRepository.save(newUser);
     }
     
 
     public async updateUser(id: number, lastname?: string, firstname?: string, age?: number, password?: string): Promise<User> {
         // On recherche l'utilisateur par ID
-        const user = await this.repository.findOneBy({ id });
+        const user = await this.userRepository.findOneBy({ id });
     
         // Si l'utilisateur n'est pas trouvé, on lève une exception
         if (!user) {
@@ -68,23 +68,23 @@ export class UsersService {
         }
 
         // Retourner l'utilisateur mis à jour
-        return this.repository.save(user);
+        return this.userRepository.save(user);
     }
     
 
     // Suppression d'un utilisateur par ID
     public async deleteUser(id: number): Promise<User> {
         // Récupérer l'utilisateur avant suppression
-        const user = await this.repository.findOneBy({ id });
+        const user = await this.userRepository.findOneBy({ id });
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
 
         // Supprimer l'utilisateur
-        await this.repository.delete({ id });
+        await this.userRepository.delete({ id });
 
         // Réinitialiser la séquence de la base de données SQLite pour l'auto-incrément
-        await this.repository.query('DELETE FROM sqlite_sequence WHERE name="users"');
+        await this.userRepository.query('DELETE FROM sqlite_sequence WHERE name="users"');
 
         // Retourner l'utilisateur supprimé
         return user;

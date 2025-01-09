@@ -33,8 +33,8 @@ export class RolesController {
     @ApiCreatedResponse({
         description: 'The role has been successfully amended.'
     })
-    public async updateRole(@Param('idUser') idUser: number, @Param('idAssociation') idAssociation: number, @Body() input: RoleUpdate): Promise<Role> {
-        return this.service.updateRole(+idUser, +idAssociation, input.name);
+    public async updateRole(@Body() input: RoleUpdate, @Param('idUser') idUser: number, @Param('idAssociation') idAssociation: number): Promise<Role> {
+        return this.service.updateRole(input.name, +idUser, +idAssociation);
     }
 
     @Delete(':idUser/:idAssociation')

@@ -1,4 +1,6 @@
 import { Entity, PrimaryColumn, Column } from "typeorm";
+import { Role } from "../roles/role.entity";
+import { OneToOne } from "typeorm/browser";
 
 @Entity() // Indique que cette classe est une entité gérée par TypeORM
 export class User {

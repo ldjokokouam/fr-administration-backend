@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Association } from './associations/association.entity';
 import { User } from './users/user.entity';
+import { Role } from './roles/role.entity';
 
 @Module({
   imports: [ 
@@ -19,16 +20,17 @@ import { User } from './users/user.entity';
       database: 'mydatabase.db',
       entities: [
         User,
-        Association
+        Association,
+        Role
       ],
       synchronize: true,
   }),
   UsersModule, 
   AssociationsModule, 
-  RolesModule, 
-  AuthModule
+  AuthModule,
+  RolesModule,
 ],
-  controllers: [AppController, RolesController],
-  providers: [AppService, RolesService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

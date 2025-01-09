@@ -1,20 +1,28 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Association } from '../associations/association.entity';
-import { User } from '../users/user.entity';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Role {
-    @PrimaryGeneratedColumn()
-    id: number;
+  // Identifiant unique généré automatiquement
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column()
-    name: string;
+  // Nom du rôle
+  @Column({ length: 255 })
+  name: string;
 
-    @ManyToOne(() => User, user => user.roles)  // relation ManyToOne avec User
-    @JoinColumn({ name: 'idUser' })  // Associe le nom de la colonne dans la base de données
-    user: User;
+  @Column()
+  idUser: number;
 
-    @ManyToOne(() => Association, association => association.roles)  // relation ManyToOne avec Association
-    @JoinColumn({ name: 'idAssociation' })  // Associe le nom de la colonne dans la base de données
-    association: Association;
+  // Identifiant de l'association associée
+  @Column()
+  idAssociation: number;
+
+  // Constructeur pour initialiser les attributs
+  constructor(id: number, name: string, idUser: number, idAssociation: number) {
+    this.id = id;
+    this.name = name;
+    this.idUser = idUser;
+    this.idAssociation = idAssociation;
+  }
 }
+
