@@ -9,7 +9,6 @@ import { AuthGuard } from '@nestjs/passport';
 
 @ApiTags('users')
 @Controller('users')
-//@UseGuards(AuthGuard('jwt'))
 export class UsersController {
 
     constructor(
@@ -37,6 +36,7 @@ export class UsersController {
    
 
     @Put(':id')
+    @UseGuards(AuthGuard('jwt'))
     @ApiCreatedResponse({
         description: 'The user has been successfully amended.'
     })
@@ -46,6 +46,7 @@ export class UsersController {
 
     // Suppression d'un utilisateur par ID
     @Delete(':id')
+    @UseGuards(AuthGuard('jwt'))
     @ApiCreatedResponse({
         description: 'The user has been successfully deleted.' 
     })

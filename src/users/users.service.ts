@@ -21,7 +21,6 @@ export class UsersService {
 
     public async getById(id: number): Promise<User> {
         const user = await this.userRepository.findOneBy({ id });
-        console.log("User", user);
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
@@ -29,7 +28,9 @@ export class UsersService {
     }
 
     public async create(lastname: string, firstname: string, age: number, password: string): Promise<User> {  
-
+        const saltOrRounds = 10;
+        const hash = await bcrypt.hash(password, saltOrRounds);
+        password = hash;
         // Créer une nouvelle entité utilisateur
         const newUser = this.userRepository.create({
             lastname,
