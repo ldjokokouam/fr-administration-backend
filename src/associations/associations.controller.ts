@@ -15,7 +15,7 @@ export class AssociationsController {
 
     @Get(':id/members')
     public async getMembers(@Param('id') id: number): Promise<User[]> {
-        return this.service.getMembers(+id);
+        return this.service.getMembers(id);
     }
 
     @Get('all')
@@ -25,7 +25,12 @@ export class AssociationsController {
 
     @Get(':id')
     public async getById(@Param('id') id: number): Promise<Association> {
-        return this.service.getById(+id);
+        return this.service.getById(id);
+    }
+
+    @Get(':id/associations')
+    public async getAssociationById(@Param('id') idUser: number): Promise<Association[]> {
+        return this.service.getAssociationsByUserId(idUser);
     }
 
     @Post()
@@ -50,6 +55,23 @@ export class AssociationsController {
         description: 'The association has been successfully deleted.'
     })
     public async deleteAssociation(@Param('id') id: number): Promise<Association> {
-        return this.service.deleteAssociation(+id);
+        return this.service.deleteAssociation(id);
     }
+
+    // @Delete(':idAssociation/:idUser')
+    // @ApiCreatedResponse({
+    //     description: 'The user has been successfully deleted from the association.'
+    // })
+    // public async deleteUserFromAssociation(@Param('idAssociation') idAssociation: number, @Param('idUser') idUser: number): Promise<User | undefined> {
+    //     return this.service.deleteUserFromAssociation(idAssociation, +idUser);
+    // }
+
+    @Delete('/users/:idUser/all')
+    @ApiCreatedResponse({
+        description: 'The user has been successfully deleted from all associations.'
+    })
+    public async deleteFromUserFromAllAssociations(@Param('idUser') idUser: number): Promise<String> {
+        return this.service.deleteFromUserFromAllAssociations(+idUser);
+    }
+
 }

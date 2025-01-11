@@ -36,7 +36,7 @@ export class UsersController {
    
 
     @Put(':id')
-    @UseGuards(AuthGuard('jwt'))
+    //@UseGuards(AuthGuard('jwt'))
     @ApiCreatedResponse({
         description: 'The user has been successfully amended.'
     })
