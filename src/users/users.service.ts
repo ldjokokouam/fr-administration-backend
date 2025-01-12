@@ -4,13 +4,15 @@ import { User } from './user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { use } from 'passport';
+import { AssociationsService } from '../associations/associations.service';
 
 @Injectable()
 export class UsersService {
 
     constructor(
         @InjectRepository(User)
-        private userRepository: Repository<User>
+        private userRepository: Repository<User>,
+        private associationService: AssociationsService
     ) {
         //this.create("Doe", "John", 31, "mdpJohn");
     }
@@ -83,7 +85,7 @@ export class UsersService {
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
-
+        this.associationService.deleteFromUserFromAllAssociations(id);
         // Supprimer l'utilisateur
         await this.userRepository.delete({ id });
 

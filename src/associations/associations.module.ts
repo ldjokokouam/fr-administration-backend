@@ -9,6 +9,7 @@ import { User } from '../users/user.entity';
 @Module({
   controllers: [AssociationsController],
   providers: [AssociationsService],
-  imports: [UsersModule, TypeOrmModule.forFeature([User, Association])]
+  imports: [UsersModule, TypeOrmModule.forFeature([User, Association])],
+  exports: [AssociationsService]
 })
 export class AssociationsModule {}
