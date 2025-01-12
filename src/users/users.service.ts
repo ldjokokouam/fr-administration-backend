@@ -65,6 +65,9 @@ export class UsersService {
             user.age = age;
         }
         if (password !== undefined) {
+            const saltOrRounds = 10;
+            const hash = await bcrypt.hash(password, saltOrRounds);
+            password = hash;
             user.password = password;
         }
 
